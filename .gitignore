@@ -2,6 +2,7 @@
 /node_modules
 /.pnp
 .pnp.js
+AGENTS.md
 
 # Testing
 /coverage
@@ -17,6 +18,7 @@
 # Misc
 .DS_Store
 *.pem
+/backup/
 
 # Debug
 npm-debug.log*
