@@ -17,9 +17,21 @@ BACKEND_LOG="/tmp/backend.log"
 INITIAL_LOG_LINES=20
 # Set BACKEND_DIR to enable backend start (env var overrides). Leave empty to skip.
 BACKEND_DIR="${BACKEND_DIR:-}"
+MODE="${START_MODE:-dev}"
+
+if [[ "${1:-}" == "--prod" || "${1:-}" == "-p" ]]; then
+    MODE="prod"
+fi
+
+if [[ "$MODE" == "prod" ]]; then
+    MODE_LABEL="Production"
+else
+    MODE_LABEL="Development"
+    MODE="dev"
+fi
 
 echo -e "${BLUE}================================${NC}"
-echo -e "${BLUE}  Portfolio Start Script${NC}"
+echo -e "${BLUE}  Portfolio Start Script (${MODE_LABEL})${NC}"
 echo -e "${BLUE}================================${NC}"
 echo ""
 
@@ -99,8 +111,16 @@ if [ ! -d "node_modules" ]; then
     npm install
 fi
 
-echo -e "${GREEN}🚀 Launching Frontend...${NC}"
-PORT=$FRONTEND_PORT HOSTNAME=$FRONTEND_HOST npm run dev > "$FRONTEND_LOG" 2>&1 &
+if [ "$MODE" = "prod" ]; then
+    echo -e "${BLUE}⚙ Building frontend for production...${NC}"
+    npm run build
+
+    echo -e "${GREEN}🚀 Launching Frontend (production)...${NC}"
+    PORT=$FRONTEND_PORT HOSTNAME=$FRONTEND_HOST npm run start > "$FRONTEND_LOG" 2>&1 &
+else
+    echo -e "${GREEN}🚀 Launching Frontend (dev)...${NC}"
+    PORT=$FRONTEND_PORT HOSTNAME=$FRONTEND_HOST npm run dev > "$FRONTEND_LOG" 2>&1 &
+fi
 FRONTEND_PID=$!
 echo -e "${GREEN}✓ Frontend started with PID $FRONTEND_PID${NC}"
 echo ""

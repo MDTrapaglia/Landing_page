@@ -89,8 +89,8 @@ export default function Hero() {
             <ArrowDown className="w-5 h-5" />
           </button>
           <a
-            href="/cv/placeholder.pdf"
-            download
+            href="/cv/Matias%20Trapaglia%20-%20CV.pdf"
+            download="Matias Trapaglia - CV.pdf"
             className="flex items-center gap-2 px-8 py-3 glass-card-hover text-text-primary rounded-lg font-medium text-lg"
           >
             <FileDown className="w-5 h-5" />

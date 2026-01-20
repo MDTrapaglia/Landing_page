@@ -130,7 +130,7 @@ export const SOCIAL_LINKS = {
 
 ### Add CV
 
-Replace `public/cv/placeholder.pdf` with your actual CV file.
+Replace `public/cv/Matias Trapaglia - CV.pdf` with your actual CV file (keep the name/route so existing links keep working).
 
 ### Add Project Images
 

@@ -12,7 +12,11 @@ export default function Footer() {
   const socials = [
     { name: "GitHub", url: SOCIAL_LINKS.github, icon: Github },
     { name: "LinkedIn", url: SOCIAL_LINKS.linkedin, icon: Linkedin },
-    { name: "CV", url: "/cv/placeholder.pdf", icon: FileText },
+    {
+      name: "CV",
+      url: "/cv/Matias%20Trapaglia%20-%20CV.pdf",
+      icon: FileText,
+    },
   ];
 
   return (
@@ -39,7 +43,9 @@ export default function Footer() {
                   href={social.url}
                   target={social.name !== "CV" ? "_blank" : undefined}
                   rel={social.name !== "CV" ? "noopener noreferrer" : undefined}
-                  download={social.name === "CV" ? true : undefined}
+                  download={
+                    social.name === "CV" ? "Matias Trapaglia - CV.pdf" : undefined
+                  }
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="glass-card-hover p-3 rounded-lg"
