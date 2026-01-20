@@ -17,11 +17,16 @@ BACKEND_LOG="/tmp/backend.log"
 INITIAL_LOG_LINES=20
 # Set BACKEND_DIR to enable backend start (env var overrides). Leave empty to skip.
 BACKEND_DIR="${BACKEND_DIR:-}"
-MODE="${START_MODE:-dev}"
+MODE="${START_MODE:-prod}"
 
-if [[ "${1:-}" == "--prod" || "${1:-}" == "-p" ]]; then
-    MODE="prod"
-fi
+case "${1:-}" in
+    "--dev"|"-d")
+        MODE="dev"
+        ;;
+    "--prod"|"-p")
+        MODE="prod"
+        ;;
+esac
 
 if [[ "$MODE" == "prod" ]]; then
     MODE_LABEL="Production"

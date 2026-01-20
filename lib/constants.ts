@@ -5,7 +5,7 @@ export const COLORS = {
 
 export const SOCIAL_LINKS = {
   github: "https://github.com/MDTrapaglia",
-  linkedin: "https://www.linkedin.com/in/your-profile", // Update when available
+  linkedin: "https://www.linkedin.com/in/matiastrapaglia",
 } as const;
 
 export const SITE_CONFIG = {

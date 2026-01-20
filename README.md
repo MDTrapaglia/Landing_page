@@ -124,7 +124,7 @@ Edit `lib/constants.ts`:
 ```typescript
 export const SOCIAL_LINKS = {
   github: "https://github.com/MDTrapaglia",
-  linkedin: "https://www.linkedin.com/in/your-profile",
+  linkedin: "https://www.linkedin.com/in/matiastrapaglia",
 };
 ```
 
