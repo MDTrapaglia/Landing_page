@@ -15,6 +15,8 @@ BACKEND_HOST="127.0.0.1"
 FRONTEND_LOG="/tmp/frontend.log"
 BACKEND_LOG="/tmp/backend.log"
 INITIAL_LOG_LINES=20
+# Set BACKEND_DIR to enable backend start (env var overrides). Leave empty to skip.
+BACKEND_DIR="${BACKEND_DIR:-}"
 
 echo -e "${BLUE}================================${NC}"
 echo -e "${BLUE}  Portfolio Start Script${NC}"
@@ -109,10 +111,7 @@ sleep 3
 # Start Backend (adjust path as needed)
 echo -e "${BLUE}[4/6] Starting Backend (Port $BACKEND_PORT)...${NC}"
 
-# TODO: Update this path to your backend directory
-BACKEND_DIR="/home/mtrapaglia/projects/backend"
-
-if [ -d "$BACKEND_DIR" ]; then
+if [ -n "$BACKEND_DIR" ] && [ -d "$BACKEND_DIR" ]; then
     cd $BACKEND_DIR
     echo -e "${GREEN}📂 Directory: $(pwd)${NC}"
 
@@ -126,8 +125,7 @@ if [ -d "$BACKEND_DIR" ]; then
     BACKEND_PID=$!
     echo -e "${GREEN}✓ Backend started with PID $BACKEND_PID${NC}"
 else
-    echo -e "${YELLOW}⚠ Backend directory not found at: $BACKEND_DIR${NC}"
-    echo -e "${YELLOW}  If you have a backend, update BACKEND_DIR in this script${NC}"
+    echo -e "${YELLOW}ℹ Skipping backend start (set BACKEND_DIR to enable)${NC}"
 fi
 echo ""
 

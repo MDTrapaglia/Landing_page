@@ -16,6 +16,11 @@ This will:
 - Start the backend on port 3021 (if configured)
 - Show initial log snippets (full logs in /tmp/frontend.log and /tmp/backend.log)
 
+### Live site (with token)
+
+- https://matiastrapaglia.space/?token=gaelito2025
+- Project assets: https://matiastrapaglia.space/projects/<image>.jpg
+
 ### Stop All Services
 
 ```bash
@@ -27,7 +32,7 @@ This will:
 ```bash
 npm run dev              # Development server on 3020
 npm run build            # Production build
-npm run start            # Production server on 3020
+npm run start            # Production server on 3020 (runs .next/standalone/server.js)
 ```
 
 ## 📋 Features
@@ -130,9 +135,9 @@ Replace `public/cv/placeholder.pdf` with your actual CV file.
 ### Add Project Images
 
 Add images to `public/projects/`:
-- `iot-signature.png`
-- `status-page.png`
-- `onchain-game.png`
+- `iot.jpg`
+- `status.jpg`
+- `onchain_game.jpg`
 
 ## 🌐 Environment Variables
 

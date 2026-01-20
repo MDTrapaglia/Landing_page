@@ -22,9 +22,15 @@ export default function ProjectCard({ project, featured = false }: ProjectCardPr
     >
       {/* Project Image */}
       <div className="relative w-full h-48 mb-4 rounded-lg overflow-hidden bg-surface">
-        <div className="w-full h-full flex items-center justify-center text-text-muted">
-          <span className="text-sm">Project Screenshot</span>
-        </div>
+        <Image
+          src={project.image}
+          alt={project.title}
+          fill
+          sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+          className="object-cover"
+          priority={featured}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-background/10 to-transparent" />
       </div>
 
       {/* Project Title */}

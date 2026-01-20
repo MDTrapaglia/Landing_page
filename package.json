@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3020",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 3020",
+    "postbuild": "node scripts/copy-public.js",
+    "start": "PORT=3020 HOSTNAME=127.0.0.1 node .next/standalone/server.js",
     "lint": "next lint"
   },
   "keywords": [],
